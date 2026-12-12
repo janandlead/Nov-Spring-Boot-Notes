@@ -1222,38 +1222,3 @@ Q: Why use @Query when derived query methods exist?
 
 A: @Query is useful when method-name derivation becomes difficult, when explicit joins or custom logic are needed, or when native SQL is required.
 
-### 21. Quick Revision
-
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Named parameter: WHERE email = :email Positional parameter: WHERE email = ?1 Native SQL: @Query(value = "SELECT \* FROM employee ...", nativeQuery = true) JPQL: @Query("SELECT e FROM Employee e ...") Employee -\> @ManyToOne -\> Department employee.department_id -\> department.id
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Key takeaway: prefer named parameters for clarity in most custom queries, understand positional parameters for simple cases and existing codebases, and choose native SQL only when direct SQL provides a meaningful advantage.
-
-------------------------------------------------------------------------
-
-## Consolidated revision guide
-
-| Requirement \| Approach \|
-
-| --- \| --- \|
-
-| Standard CRUD \| JpaRepository built-in methods \|
-
-| Simple filters \| Derived queries \|
-
-| Explicit entity joins, aggregation, projections \| JPQL \|
-
-| Database-specific SQL \| Native queries \|
-
-| Dynamic filters \| Specification / Criteria API \|
-
-## Sources
-
--   Spring_Data_JPA_Repository_Methods_Detailed_Notes(1).docx
-
--   JPQL_Detailed_Notes_Spring_Data_JPA(1).docx
-
--   Employee_Department_Native_SQL_Named_Positional_Queries_Notes(1).docx
